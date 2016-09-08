@@ -1,5 +1,5 @@
 Creating a Configuration File
-=============================
+-----------------------------
 
 In the root of your Visual Studio project create a JSON file and name it:
 
