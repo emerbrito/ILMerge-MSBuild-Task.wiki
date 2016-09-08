@@ -8,7 +8,7 @@ ILMergeConfig.json
 ````
 
 Copy and paste bellow content into the JSON file and tweak the properties as needed. 
-This is the same as the default configuration used by ILMerge.MSBuild.Task.
+This represents the default configuration used by ILMerge.MSBuild.Task.
 
 ```json
 {
@@ -51,14 +51,14 @@ Since this is a JSON file make sure you escape characters according to JSON spec
 
 Original Path | Escaped Path
 --- | ---
-C:\MyFolder\MyLib.dll | C:\MyFolder\MyLib.dll
+C:\MyFolder\MyLib.dll | C:\\MyFolder\\MyLib.dll
 
-You can have a look at the JSON specification or use only string escape tools such as [JavaScript String Escape @ freeformatter.com](http://www.freeformatter.com/javascript-escape.html#ad-output)
+You can have a look at the JSON specification or use string escape tools such as [JavaScript String Escape @ freeformatter.com](http://www.freeformatter.com/javascript-escape.html#ad-output)
 
 Using Variables
 ---------------
 
-Following variables are supported in the configuration file:
+The following variables are supported in the configuration file:
 
 | Variable | Sample Value
 |---|---|
@@ -71,7 +71,7 @@ Following variables are supported in the configuration file:
 | $(TargetPath) | D:\Development\MyPluginSolution\MyPluginProject\bin\Debug\MyPluginProject.dll
 | $(TargetFileName) | MyPluginProject.dll
 
-In this example a variable is use to specify assemblies in the target directory (usually Release or Debug):
+In this example a variable is used to specify assemblies in the target directory (usually Release or Debug):
 
 ```json
 {
@@ -91,8 +91,9 @@ The following properties can be used to change ILMerge.MSBuild.Task behavior:
 
 Property | description
 --- | ---
-AlternativeILMergePath | A custom location for ILMerge.exe in case it not in one of the expected folders.
+AlternativeILMergePath | A custom location for ILMerge.exe.
 OutputFile | A custom location for the merged assembly. Default is: $(TargetDir)ILMerge$(TargetFileName)
+InputAssemblies | An array of assemblies to be merged into the project output. When specified, only these files will be merged (this will disable the default behavior which looks at the *Copy Local* property). There is no need to enter the project output.
 
 All other properties are ILMerge.exe properties.
 
