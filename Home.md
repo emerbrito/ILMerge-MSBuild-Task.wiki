@@ -37,19 +37,30 @@ Create a JSON file and name it as follows:
 ILMergeConfig.json
 ```
 
-The following snippet uses the *InputAssemblies* property to specify the files to merge.
-Note that you don't have to add the project output.
+The following snippet uses the *InputAssemblies* property to specify the files to be merged into the project output.
 
 ```javascript
 {
 	"General": {
 		"InputAssemblies": [
-		  "$(TargetDir)XrmUtils.Plugins.Abstractions", 
-		  "$(TargetDir)XrmUtils.Plugins.Utilities" 
+		  "$(SolutionDir)libs\\XrmUtils.Plugins.Abstractions.dll", 
+		  "$(SolutionDir)libs\\XrmUtils.Plugins.Utilitiesd.dll" 
+		]
+	}
+}
+```
+You don't have to specify a path if assemblies are expected to be in the target directory:
+
+```javascript
+{
+	"General": {
+		"InputAssemblies": [
+		  "XrmUtils.Plugins.Abstractions.dll", 
+		  "XrmUtils.Plugins.Utilities.dll" 
 		]
 	}
 }
 ```
 
-See a complete reference of [Configuration File](https://github.com/emerbrito/ILMerge-MSBuild-Task/wiki/Config-File).
+See [Configuration File](https://github.com/emerbrito/ILMerge-MSBuild-Task/wiki/Config-File) complete reference.
 
