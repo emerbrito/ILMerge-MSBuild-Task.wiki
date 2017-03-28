@@ -77,8 +77,8 @@ In this example a variable is used to specify assemblies in the target directory
 {
   "General": {
     "InputAssemblies": [
-      "$(SolutionDir)libs\Dependency1.dll",
-      "$(SolutionDir)libs\Dependency2.dll"
+      "$(SolutionDir)libs\\Dependency1.dll",
+      "$(SolutionDir)libs\\Dependency2.dll"
     ]
   }
 }
