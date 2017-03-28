@@ -77,13 +77,12 @@ In this example a variable is used to specify assemblies in the target directory
 {
   "General": {
     "InputAssemblies": [
-      "$(TargetDir)Dependency1.dll",
-      "$(TargetDir)Dependency2.dll"
+      "$(SolutionDir)libs\Dependency1.dll",
+      "$(SolutionDir)libs\Dependency2.dll"
     ]
   }
 }
 ```
-
 Properties
 ----------
 
@@ -95,6 +94,18 @@ AlternativeILMergePath | A custom location for ILMerge.exe.
 OutputFile | A custom location for the merged assembly. Default is: $(TargetDir)ILMerge$(TargetFileName)
 InputAssemblies | An array of assemblies to be merged into the project output. When specified, only these files will be merged (this will disable the default behavior which looks at the *Copy Local* property). There is no need to enter the project output.
 
+when using `InputAssemblies`, there is no need to specify path if assemblies are expected to be in the output folder (copy local=true):
+
+```json
+{
+  "General": {
+    "InputAssemblies": [
+      "Dependency1.dll",
+      "Dependency2.dll"
+    ]
+  }
+}
+```
 All other properties are ILMerge.exe properties.
 
 ILMerge Properties and Documentation
