@@ -47,11 +47,11 @@ This represents the default configuration used by ILMerge.MSBuild.Task.
 Escaping Content
 ----------------
 
-Since this is a JSON file make sure you escape characters according to JSON specification specially when entering paths where "\" should be replaced with "\\". For example:
+Since this is a JSON file make sure you escape characters according to JSON specification specially when entering paths where "\\" should be replaced with "\\\\". For example:
 
 Original Path | Escaped Path
 --- | ---
-C:\MyFolder\MyLib.dll | C:\\MyFolder\\MyLib.dll
+C:\MyFolder\MyLib.dll | C:\\\MyFolder\\\MyLib.dll
 
 You can have a look at the JSON specification or use string escape tools such as [JavaScript String Escape @ freeformatter.com](http://www.freeformatter.com/javascript-escape.html#ad-output)
 
