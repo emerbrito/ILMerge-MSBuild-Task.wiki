@@ -29,6 +29,7 @@ This represents the default configuration used by ILMerge.MSBuild.Task.
     "CopyAttributes": false,
     "DebugInfo": true,
     "DelaySign": false,
+    "DeleteCopiesOverwriteTarget": false,
     "ExcludeFile": "",
     "FileAlignment": 512,
     "Internalize": false,
@@ -91,6 +92,7 @@ The following properties can be used to change ILMerge.MSBuild.Task behavior:
 Property | description
 --- | ---
 AlternativeILMergePath | A custom location for ILMerge.exe.
+DeleteCopiesOverwriteTarget | When set to `true`, all input assemblies (merged into the target assembly) will be deleted from the target directory.
 OutputFile | A custom location for the merged assembly. Default is: $(TargetDir)ILMerge$(TargetFileName)
 InputAssemblies | An array of assemblies to be merged into the project output. When specified, only these files will be merged (this will disable the default behavior which looks at the *Copy Local* property). There is no need to enter the project output.
 
